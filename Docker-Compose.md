@@ -31,7 +31,7 @@ volumes:
   db_data:
 ```
 
-Then, run `docker-compose up` from the project directory where the `docker-compose.yml` resides. This command pulls the images from Docker hub and starts the WordPress and database containers. Our WordPress site will be available in port `8001` and can be opened in `http://localhost:8001` in a web browser.
+Then, run `docker-compose up` from the project directory where the `docker-compose.yml` resides. This command pulls the images from Docker hub and starts the WordPress and database containers. Our WordPress site will be available in port `8001` and can be opened in `http://localhost:8001` in a web browser. The site is running on PHP 5.6 with Apache.
 
 To bring down the site and the containers, run `docker-compose down` or `docker-compose --volumes` to remove the containers, default network, and the WordPress database altogether.
 
