@@ -9,30 +9,35 @@ pipelines:
   default:
     - step:
         image: tfirdaus/wp-docklines:php7.3-fpm-alpine
-        name: "PHP 5.6"
+        name: "PHP 7.3"
         script:
-          script:
-
           ## Install project dependencies (PHPCS/PHPUnit) through Composer
           - composer install
-
+          
+          ## Run PHPCS
+          - vendor/bin/phpcs
+          
+          ## Run PHPUnit
           - bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 latest true
-          - phpunit
+          - vendor/bin/phpunit
         services:
           - database
         services:
           - database
 
     - step:
-        image: tfirdaus/wp-docklines:php7.2-fpm-alpine
-        name: "PHP 7.2"
+        image: tfirdaus/wp-docklines:php7.4-fpm-alpine
+        name: "PHP 7.4"
         script:
+          ## Install project dependencies (PHPCS/PHPUnit) through Composer
+          - composer install
+          
           ## Run PHPCS
-          - phpcs
-
+          - vendor/bin/phpcs
+          
           ## Run PHPUnit
           - bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 latest true
-          - phpunit
+          - vendor/bin/phpunit
         services:
           - database
 
