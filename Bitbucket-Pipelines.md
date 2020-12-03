@@ -8,14 +8,14 @@ Below is an example of a Bitbucket Pipelines configuration to test your plugin o
 pipelines:
   default:
     - step:
-        image: tfirdaus/wp-docklines:php5.6-fpm-alpine
+        image: tfirdaus/wp-docklines:php7.3-fpm-alpine
         name: "PHP 5.6"
         script:
           script:
-          ## Run PHPCS
-          - phpcs
 
-          ## Run PHPUnit
+          ## Install project dependencies (PHPCS/PHPUnit) through Composer
+          - composer install
+
           - bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 latest true
           - phpunit
         services:
