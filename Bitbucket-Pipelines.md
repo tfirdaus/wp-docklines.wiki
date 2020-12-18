@@ -2,7 +2,7 @@ It is possible to use WP-Docklines in your [Bitbucket Pipelines](https://bitbuck
 
 > Integrated CI/CD for Bitbucket Cloud that's trivial to set up, automating your code from test to production.
 
-Below is an example of a Bitbucket Pipelines configuration to test your plugin or theme on PHP 5.6 and PHP 7.2 using PHPUnit and validate the code standard using PHP Code Sniffer combined with the [WordPress Coding Standards](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards).
+Below is an example of a Bitbucket Pipelines configuration to test your plugin or theme on PHP 7.3 and PHP 7.4 using PHPUnit and validate the code standard using PHP Code Sniffer combined with the [WordPress Coding Standards](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards).
 
 ```yaml
 pipelines:
