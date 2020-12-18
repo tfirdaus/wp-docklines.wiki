@@ -4,7 +4,7 @@ Building a local development environment with [Docker Compose](https://docs.dock
 version: '3'
 services:
   wordpress:
-    image: tfirdaus/wp-docklines:php5.6-apache
+    image: tfirdaus/wp-docklines:latest
     depends_on:
       - mysql
     restart: always
@@ -47,7 +47,7 @@ Below we extend our configuration with the official[phpMyAdmin Docker image](htt
 version: '3'
 services:
   wordpress:
-    image: tfirdaus/wp-docklines:php5.6-apache
+    image: tfirdaus/wp-docklines:latest
     depends_on:
       - mysql
     restart: always
